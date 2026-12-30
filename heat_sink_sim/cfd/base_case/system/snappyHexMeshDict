@@ -1,0 +1,124 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+castellatedMesh true;
+snap            true;
+addLayers       false;
+
+geometry
+{
+    heatsink_solid.stl
+    {
+        type    triSurfaceMesh;
+        name    heatsink_solid;
+    }
+
+    fan_inlet.stl
+    {
+        type    triSurfaceMesh;
+        name    fan_inlet;
+    }
+};
+
+castellatedMeshControls
+{
+    maxLocalCells       500000;
+    maxGlobalCells      500000;
+    minRefinementCells  10;
+    maxLoadUnbalance    0.10;
+    nCellsBetweenLevels 1;
+
+    features
+    (
+    );
+
+    refinementSurfaces
+    {
+        heatsink_solid
+        {
+            level       (1 1);
+        }
+
+        fan_inlet
+        {
+            level       (1 1);
+            patchInfo
+            {
+                type    patch;
+            }
+        }
+    }
+
+    resolveFeatureAngle 30;
+
+    refinementRegions
+    {
+    }
+
+    locationsInMesh
+    (
+        ((0.0 -0.058 0.0325) air)
+        ((0.0  0.000 0.0025) heatsink)
+    );
+
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch            3;
+    tolerance               2.0;
+    nSolveIter              30;
+    nRelaxIter              5;
+    nFeatureSnapIter        10;
+    implicitFeatureSnap     true;
+    explicitFeatureSnap     false;
+    multiRegionFeatureSnap  true;
+}
+
+addLayersControls
+{
+    relativeSizes           true;
+    layers
+    {
+    }
+    expansionRatio          1.2;
+    finalLayerThickness     0.3;
+    minThickness            0.1;
+    nGrow                   0;
+    featureAngle            60;
+    nRelaxIter              3;
+    nSmoothSurfaceNormals   1;
+    nSmoothNormals          3;
+    nSmoothThickness        10;
+    maxFaceThicknessRatio   0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle      90;
+    nBufferCellsNoExtrude   0;
+    nLayerIter              50;
+}
+
+meshQualityControls
+{
+    #include "meshQualityDict"
+}
+
+debug           0;
+
+mergeTolerance  1e-06;
+
+// ************************************************************************* //

@@ -1,0 +1,11 @@
+{
+  "job_id": "bracket_v1",
+  "units": "mm",
+  "params": {
+    "length": 80.0,
+    "width": 40.0,
+    "thickness": 6.0,
+    "hole_radius": 5.0
+  },
+  "exports": ["fcstd", "step", "stl"]
+}

@@ -1,0 +1,7 @@
+celery==5.4.0
+redis>=6.1.0
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+gmsh==4.13.1
+cadquery==2.4.0
+numpy<2

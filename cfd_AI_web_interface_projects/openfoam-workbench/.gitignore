@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+local_data/
+node_modules/
+dist/
+db.sqlite3
+

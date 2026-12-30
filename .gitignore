@@ -1,0 +1,40 @@
+<<<<<<< HEAD
+.venv
+__pycache__
+=======
+runs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts, checkpoints & SQLite DBs
+runs/
+*.sqlite
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv_ai/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Logs & OS junk
+*.log
+.DS_Store
+>>>>>>> c819779 (Update freecad_agents from local workspace)

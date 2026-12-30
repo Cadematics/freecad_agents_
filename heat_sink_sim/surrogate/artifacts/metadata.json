@@ -1,0 +1,85 @@
+{
+  "feature_names": [
+    "fin_height_mm",
+    "fin_spacing_mm",
+    "fin_thickness_mm",
+    "inlet_velocity_ms",
+    "fan_offset_x_mm"
+  ],
+  "bounds": {
+    "fin_height_mm": [
+      15.0,
+      50.0
+    ],
+    "fin_spacing_mm": [
+      1.5,
+      6.0
+    ],
+    "fin_thickness_mm": [
+      0.8,
+      3.0
+    ],
+    "inlet_velocity_ms": [
+      0.8,
+      5.0
+    ],
+    "fan_offset_x_mm": [
+      -25.0,
+      25.0
+    ]
+  },
+  "observed_bounds": {
+    "fin_height_mm": [
+      15.2844,
+      49.5076
+    ],
+    "fin_spacing_mm": [
+      1.5073,
+      5.8752
+    ],
+    "fin_thickness_mm": [
+      0.833,
+      2.9683
+    ],
+    "inlet_velocity_ms": [
+      0.9444,
+      4.9676
+    ],
+    "fan_offset_x_mm": [
+      -21.7629,
+      24.8542
+    ]
+  },
+  "transforms": {
+    "R_th_C_W": "log",
+    "dP_Pa": "signed_log1p"
+  },
+  "metrics": {
+    "R_th_C_W": {
+      "r2": 0.6549262024164366,
+      "rmse": 0.2857991756352956,
+      "mean_rel_error_pct": 20.426635576586882,
+      "coverage_2sigma_pct": 100.0
+    },
+    "dP_Pa": {
+      "r2": 0.8986532592786155,
+      "rmse": 0.50811496926161,
+      "mean_rel_error_pct": 35.72505197354313,
+      "coverage_2sigma_pct": 100.0
+    }
+  },
+  "kernels": {
+    "R_th_C_W": "2.09**2 * Matern(length_scale=5.93, nu=2.5) + WhiteKernel(noise_level=0.032)",
+    "dP_Pa": "1.4**2 * Matern(length_scale=3.33, nu=2.5) + WhiteKernel(noise_level=2.35e-08)"
+  },
+  "dataset": {
+    "source_csv": "/home/momo/Desktop/simo_S76_25/projects_25/portfolio_projects/heat_sink_sim/data/cfd_dataset.csv",
+    "n_total_rows": 20,
+    "n_converged_rows": 20,
+    "n_train": 16,
+    "n_test": 4,
+    "test_size": 0.2,
+    "random_state": 42,
+    "ard": false
+  }
+}
