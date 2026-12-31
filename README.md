@@ -1,6 +1,4 @@
-<<<<<<< HEAD
-# two-way_coupled_Fluid-Structure_Interaction
-=======
+
 # FreeCAD Multi-Agent Orchestration Workbench
 
 A full-stack multi-agent CAD / Mesh / FEM / CAM orchestration platform built with **LangGraph**, **FastAPI (SSE)**, **React + Three.js (R3F)**, and **FreeCAD 1.1.4** (live MCP XML-RPC bridge with isolated Flatpak headless fallback).
