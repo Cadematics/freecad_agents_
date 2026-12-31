@@ -109,4 +109,3 @@ cd frontend && npx tsc --noEmit
 - **Live mode falling back to deterministic script**: Check `GET /api/health` (`live_llm_configured` and `fallback_reason`) and the `llm_warning` SSE event or `runs/<run_id>/manifest.json` (`fallback_reason`). Restart the backend after editing code or environment variables.
 - **FreeCAD MCP unreachable on `:9875`**: Confirm FreeCAD 1.1.4 and its MCP server are running; otherwise the executor automatically falls back to `flatpak run --command=freecadcmd org.freecad.FreeCAD`.
 - **Flatpak `/tmp` isolation**: Keep `RUNS_ROOT` inside the host home directory (default `runs/`) rather than `/tmp` so Flatpak workers can read scripts and write exported files.
->>>>>>> c819779 (Update freecad_agents from local workspace)
